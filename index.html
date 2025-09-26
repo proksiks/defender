@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Защита планеты</title>
+  </head>
+  <body>
+    <div class="app">
+      <canvas id="game"></canvas>
+
+      <div class="panel hud-top" style="position: fixed" id="hudTop">
+        <button id="pauseBtn" class="small">Пауза</button>
+        <button id="muteBtn" class="small" style="margin-left: 8px">
+          Беззвучный
+        </button>
+      </div>
+
+      <div class="panel wave-indicator" id="wavePanel">Wave: 1</div>
+
+      <div class="panel upgrades" id="upgradePanel">
+        <h4 style="margin: 0 0 8px 0; color: #e8f8ff">Upgrades</h4>
+        <div id="upgradesList"><span class="small">None</span></div>
+      </div>
+
+      <div class="panel settings" id="settingsPanel">
+        <h4 style="margin: 0 0 8px 0; color: #e8f8ff">Settings & Tuning</h4>
+        <label>
+          Шкала HP на волну:
+          <input
+            id="hpScale"
+            type="range"
+            min="0.6"
+            max="3"
+            step="0.05"
+            value="1"
+          />
+          <span id="hpScaleVal">1.00</span></label
+        >
+        <label
+          >Шкала скоростей для каждой волны:
+          <input
+            id="spdScale"
+            type="range"
+            min="0.6"
+            max="3"
+            step="0.05"
+            value="1"
+          />
+          <span id="spdScaleVal">1.00</span></label
+        >
+        <label
+          >Шанс прицелиться в противника:
+          <input
+            id="aimChance"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.15"
+          />
+          <span id="aimChanceVal">0.15</span></label
+        >
+        <label
+          >Объем:
+          <input
+            id="vol"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.45"
+          />
+          <span id="volVal">0.45</span>
+        </label>
+      </div>
+
+      <div class="panel controls-left" id="leftControls">
+        <div class="dpad">
+          <button class="empty"></button>
+          <button id="upBtn">↑</button>
+          <button class="empty"></button>
+          <button id="leftBtn">←</button>
+          <button id="downBtn">↓</button>
+          <button id="rightBtn">→</button>
+        </div>
+      </div>
+
+      <div class="panel controls-right" id="rightControls">
+        <div style="display: flex; justify-content: center; width: 100%">
+          <div class="fire-btn" id="fireBtn">Огонь</div>
+        </div>
+        <div class="ammo-select" style="justify-content: center; width: 100%">
+          <button id="ammoNormal">Обычный</button>
+          <button id="ammoLine">
+            Лазер
+            <span
+              id="lineCount"
+              style="margin-left: 6px; color: var(--muted)"
+            ></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel player-status" id="playerStatus">
+        <div class="hp-bar" title="Health">
+          <div class="hp-fill" id="hpFill" style="width: 100%"></div>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <div class="small">HP</div>
+          <div class="small" id="ammoInfo">Патроны: Обычный</div>
+        </div>
+      </div>
+
+      <div class="center-msg" id="centerMsg"></div>
+    </div>
+
+    <audio
+      id="sndShoot1"
+      src="https://actions.google.com/sounds/v1/foley/metal_scrape.ogg"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sndShoot2"
+      src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sndShoot3"
+      src="https://actions.google.com/sounds/v1/alarms/beep_long.ogg"
+      preload="auto"
+    ></audio>
+
+    <audio
+      id="sndExp1"
+      src="https://actions.google.com/sounds/v1/explosions/explosion.ogg"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sndExp2"
+      src="https://actions.google.com/sounds/v1/explosions/medium_explosion.ogg"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sndExp3"
+      src="https://actions.google.com/sounds/v1/explosions/small_explosion.ogg"
+      preload="auto"
+    ></audio>
+
+    <audio
+      id="sndPickup"
+      src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"
+      preload="auto"
+    ></audio>
+    <audio
+      id="bgMusic"
+      src="https://actions.google.com/sounds/v1/ambiences/space_soundscape.ogg"
+      preload="auto"
+      loop
+    ></audio>
+  </body>
+</html>
